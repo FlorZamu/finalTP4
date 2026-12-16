@@ -1,0 +1,30 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="FinalTP4.Site" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Final TP4 - Lecturas de Medidores</title>
+    <style>
+        body { font-family: Segoe UI, Arial; margin: 0; }
+        nav { background: #2c3e50; padding: 12px; }
+        nav a { color: white; margin-right: 20px; text-decoration: none; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        .contenido { padding: 20px; }
+        .error { color: red; }
+        .ok { color: green; }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- NAV con 2 elementos: punto 2 y punto 3 -->
+        <nav>
+            <a href="Lecturas.aspx">ABM de Lecturas</a>
+            <a href="FiltroLecturas.aspx">Lecturas por Medidor</a>
+        </nav>
+        <div class="contenido">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>
