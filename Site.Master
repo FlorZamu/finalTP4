@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html>
 <head runat="server">
-    <title>Final TP4 - Lecturas de Medidores</title>
+    <title>Lecturas de Medidores</title>
     <style>
         body { font-family: Segoe UI, Arial; margin: 0; }
         nav { background: #2c3e50; padding: 12px; }
@@ -17,7 +17,6 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <!-- NAV con 2 elementos: punto 2 y punto 3 -->
         <nav>
             <a href="Lecturas.aspx">ABM de Lecturas</a>
             <a href="FiltroLecturas.aspx">Lecturas por Medidor</a>
