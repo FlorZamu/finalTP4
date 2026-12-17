@@ -11,7 +11,6 @@
         <tr>
             <td>Medidor:</td>
             <td>
-                <%-- DropDownList que toma los datos de la tabla Medidores --%>
                 <asp:DropDownList ID="ddlMedidor" runat="server"
                     DataSourceID="SqlDataSourceMedidores"
                     DataTextField="domicilio"
@@ -34,7 +33,6 @@
             <td>Fecha:</td>
             <td>
                 <asp:TextBox ID="txtFecha" runat="server" TextMode="Date"></asp:TextBox>
-                <%-- Control de validacion especifico de ASP.NET: campo requerido --%>
                 <asp:RequiredFieldValidator ID="rfvFecha" runat="server"
                     ControlToValidate="txtFecha"
                     ErrorMessage="La fecha es obligatoria"
@@ -52,7 +50,6 @@
     <asp:Label ID="lblMensaje" runat="server"></asp:Label>
     <br /><br />
 
-    <%-- GridView con boton Seleccionar. DataKeyNames guarda los datos de cada fila --%>
     <asp:GridView ID="gvLecturas" runat="server"
         DataSourceID="SqlDataSourceLecturas"
         AutoGenerateColumns="False"
@@ -70,13 +67,11 @@
         <HeaderStyle BackColor="#2c3e50" ForeColor="White" />
     </asp:GridView>
 
-    <%-- Origen de datos de los medidores (para el DropDownList) --%>
     <asp:SqlDataSource ID="SqlDataSourceMedidores" runat="server"
         ConnectionString="<%$ ConnectionStrings:cadena %>"
         SelectCommand="SELECT id, domicilio FROM Medidores ORDER BY domicilio">
     </asp:SqlDataSource>
 
-    <%-- Origen de datos de las lecturas con las 4 operaciones: Select, Insert, Update, Delete --%>
     <asp:SqlDataSource ID="SqlDataSourceLecturas" runat="server"
         ConnectionString="<%$ ConnectionStrings:cadena %>"
         SelectCommand="SELECT L.id, L.idMedidor, M.domicilio, L.kwh, L.fecha
