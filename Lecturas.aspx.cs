@@ -9,24 +9,20 @@ namespace FinalTP4
         {
         }
 
-        // ---------- SELECCIONAR: carga los datos de la fila en los controles ----------
         protected void gvLecturas_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // SelectedDataKey trae los valores de DataKeyNames de la fila elegida
             ddlMedidor.SelectedValue = gvLecturas.SelectedDataKey["idMedidor"].ToString();
             txtKwh.Text = gvLecturas.SelectedDataKey["kwh"].ToString();
 
-            // El TextBox con TextMode="Date" necesita el formato yyyy-MM-dd
             DateTime fecha = Convert.ToDateTime(gvLecturas.SelectedDataKey["fecha"]);
             txtFecha.Text = fecha.ToString("yyyy-MM-dd");
 
             lblMensaje.Text = "";
         }
 
-        // ---------- ALTA ----------
         protected void btnAlta_Click(object sender, EventArgs e)
         {
-            if (!Page.IsValid) return;          // si fallan los validadores no sigue
+            if (!Page.IsValid) return;
 
             decimal kwh;
             DateTime fecha;
@@ -48,7 +44,6 @@ namespace FinalTP4
             }
         }
 
-        // ---------- BAJA ----------
         protected void btnBaja_Click(object sender, EventArgs e)
         {
             if (gvLecturas.SelectedIndex < 0)
@@ -71,7 +66,6 @@ namespace FinalTP4
             }
         }
 
-        // ---------- MODIFICACION ----------
         protected void btnModificar_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
@@ -103,15 +97,10 @@ namespace FinalTP4
             }
         }
 
-        // ---------- METODOS AUXILIARES ----------
-
-        // Controla que los kWh sean un numero valido y la fecha sea correcta,
-        // para que una excepcion no rompa el flujo del sistema.
         private bool ValidarDatos(out decimal kwh, out DateTime fecha)
         {
             fecha = DateTime.MinValue;
 
-            // Acepta coma o punto como separador decimal (ej: 150,5 o 150.5)
             string texto = txtKwh.Text.Trim().Replace(",", ".");
             if (!decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out kwh) || kwh < 0)
             {
@@ -138,8 +127,8 @@ namespace FinalTP4
         {
             txtKwh.Text = "";
             txtFecha.Text = "";
-            gvLecturas.SelectedIndex = -1;   // saca la seleccion de la grilla
-            gvLecturas.DataBind();            // refresca la grilla con los datos nuevos
+            gvLecturas.SelectedIndex = -1;
+            gvLecturas.DataBind();
         }
 
         private void Mostrar(string mensaje, bool esError)
