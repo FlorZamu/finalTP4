@@ -8,7 +8,6 @@
     <h2>Lecturas por Medidor</h2>
 
     Medidor:
-    <%-- AutoPostBack="true": al cambiar la opcion, la pagina se recarga y el GridView se filtra --%>
     <asp:DropDownList ID="ddlFiltroMedidor" runat="server"
         DataSourceID="SqlDataSourceMedidores"
         DataTextField="domicilio"
@@ -37,7 +36,6 @@
         SelectCommand="SELECT id, domicilio FROM Medidores ORDER BY domicilio">
     </asp:SqlDataSource>
 
-    <%-- El parametro @idMedidor toma su valor directamente del DropDownList (ControlParameter) --%>
     <asp:SqlDataSource ID="SqlDataSourceFiltro" runat="server"
         ConnectionString="<%$ ConnectionStrings:cadena %>"
         SelectCommand="SELECT L.id, M.domicilio, L.kwh, L.fecha
